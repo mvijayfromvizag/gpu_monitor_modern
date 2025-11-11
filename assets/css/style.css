@@ -1,0 +1,113 @@
+:root {
+  --accent-blue: #2563EB;
+  --neutral-bg: #F8FAFC;
+  --text-dark: #111827;
+  --text-muted: #4B5563;
+  --card-bg: #FFFFFF;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Inter','Manrope',sans-serif;
+  background:var(--neutral-bg);
+  color:var(--text-dark);
+  line-height:1.6;
+  scroll-behavior:smooth;
+  opacity:0;
+  animation:pageFade .8s ease-out forwards;
+}
+@keyframes pageFade{to{opacity:1;}}
+#scroll-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--accent-blue);
+  width:0%;z-index:999;transition:width .2s ease-out;
+}
+canvas#particles{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:-1;opacity:.25;
+}
+.hero{
+  text-align:center;
+  padding:100px 20px 60px;
+  background:linear-gradient(180deg,#f0f5ff 0%,#ffffff 100%);
+}
+h1{font-size:2.5rem;max-width:800px;margin:0 auto 20px;}
+p{max-width:650px;margin:0 auto 20px;color:var(--text-muted);}
+.btn{
+  display:inline-block;margin:8px;padding:12px 24px;
+  border-radius:8px;font-weight:600;text-decoration:none;
+}
+.primary{background:var(--accent-blue);color:#fff;}
+.secondary{border:1px solid var(--accent-blue);color:var(--accent-blue);}
+.section{padding:80px 20px;max-width:1100px;margin:auto;}
+.section h2{text-align:center;font-size:2rem;margin-bottom:40px;}
+.cards,.carousel-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;}
+.card{
+  flex:0 0 calc(50% - 10px);
+  background:var(--card-bg);
+  border-radius:12px;
+  padding:20px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.05);
+  scroll-snap-align:center;
+}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.feature,.tier{
+  background:var(--card-bg);
+  border-radius:12px;
+  padding:20px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.05);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.feature:hover,.tier:hover{transform:translateY(-5px);box-shadow:0 6px 20px rgba(0,0,0,0.08);}
+footer{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:0.9rem;}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+.fade-slide-left{opacity:0;transform:translateX(-40px);transition:opacity .8s ease,transform .8s ease;}
+.fade-slide-right{opacity:0;transform:translateX(40px);transition:opacity .8s ease,transform .8s ease;}
+.fade-slide-left.visible,.fade-slide-right.visible{opacity:1;transform:translateX(0);}
+@media(max-width:768px){
+  .card{flex:0 0 90%;}
+  h1{font-size:2rem;}
+}
+/* --- Background overlays for readability --- */
+.overlay::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.35);
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.overlay > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Apply overlays to sections with busy images */
+.hero,
+.section.features,
+.section.pricing {
+  position: relative;
+}
+.hero::before,
+.section.features::before,
+.section.pricing::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.25);
+}
+.hero h1,
+.section.features h2,
+.section.pricing h2 {color:#fff;}
+.hero p,
+.section.features p,
+.section.pricing p {color:#e2e8f0;}
+
